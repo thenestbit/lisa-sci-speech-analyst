@@ -1,0 +1,205 @@
+:root {
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: #1f2937;
+  background: #f4f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 24px 16px;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.header h1 {
+  margin: 0 0 8px;
+}
+
+.health {
+  margin: 0;
+  color: #4b5563;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 16px;
+  margin-top: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.form label {
+  display: block;
+  margin-top: 12px;
+  font-weight: 500;
+}
+
+.dropzone {
+  border: 2px dashed #9ca3af;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.dropzone.active {
+  border-color: #3b82f6;
+  background: #eff6ff;
+}
+
+.fileName {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+input,
+textarea,
+select,
+button {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  margin-top: 6px;
+  font-size: 14px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.primaryBtn {
+  margin-top: 16px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  font-weight: 600;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error {
+  color: #b91c1c;
+  margin-top: 10px;
+}
+
+.loader {
+  text-align: center;
+  font-weight: 600;
+}
+
+.scoreCard {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.score {
+  font-size: 60px;
+  font-weight: 800;
+  color: #1d4ed8;
+  min-width: 120px;
+  text-align: center;
+}
+
+.level {
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 10px 8px;
+}
+
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.tasks li {
+  margin-bottom: 14px;
+}
+
+.priority {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-right: 8px;
+  color: white;
+  font-size: 12px;
+}
+
+.priority.high {
+  background: #dc2626;
+}
+
+.priority.medium {
+  background: #d97706;
+}
+
+.priority.low {
+  background: #0f766e;
+}
+
+pre {
+  white-space: pre-wrap;
+  background: #111827;
+  color: #e5e7eb;
+  padding: 14px;
+  border-radius: 10px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 16px;
+}
+
+@media (max-width: 768px) {
+  .grid,
+  .split,
+  .actions {
+    grid-template-columns: 1fr;
+  }
+
+  .scoreCard {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
