@@ -1,11 +1,29 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { analyzeDocument, checkHealth } from "./api";
+import { analyzeDocumentStream, checkHealth } from "./api";
 
 const STRICTNESS_OPTIONS = [
   { value: "soft", label: "мягко" },
   { value: "normal", label: "нормально" },
   { value: "strict", label: "строго" }
 ];
+
+function AnalysisProgress({ message, percent, elapsed }) {
+  return (
+    <div className="card analysisProgress">
+      <div className="progressHeader">
+        <span className="progressTitle">Анализируем доклад...</span>
+        <span className="progressTime">{elapsed}с</span>
+      </div>
+      <div className="progressBarWrap">
+        <div className="progressBar" style={{ width: `${percent}%` }} />
+      </div>
+      <p className="progressMessage">
+        <span className="stepIcon stepActive">⟳</span>
+        {message}
+      </p>
+    </div>
+  );
+}
 
 function App() {
   const [file, setFile] = useState(null);
@@ -17,7 +35,10 @@ function App() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [health, setHealth] = useState(null);
+  const [progress, setProgress] = useState({ message: "", percent: 0 });
+  const [elapsed, setElapsed] = useState(0);
   const fileInputRef = useRef(null);
+  const elapsedRef = useRef(null);
 
   const canAnalyze = useMemo(() => Boolean(file) && !loading, [file, loading]);
 
@@ -48,6 +69,9 @@ function App() {
     setLoading(true);
     setError("");
     setResult(null);
+    setProgress({ message: "Подключение к серверу...", percent: 0 });
+    setElapsed(0);
+    elapsedRef.current = setInterval(() => setElapsed((e) => e + 1), 1000);
 
     try {
       const formData = new FormData();
@@ -56,12 +80,14 @@ function App() {
       formData.append("report_title", reportTitle);
       formData.append("extra_context", extraContext);
       formData.append("strictness", strictness);
-      const data = await analyzeDocument(formData);
+
+      const data = await analyzeDocumentStream(formData, (p) => setProgress(p));
       setResult(data);
     } catch (err) {
       setError(err.message || "Не удалось проанализировать доклад.");
     } finally {
       setLoading(false);
+      clearInterval(elapsedRef.current);
     }
   };
 
@@ -157,12 +183,12 @@ function App() {
           </label>
 
           <button type="submit" disabled={!canAnalyze} className="primaryBtn">
-            {loading ? "Идет анализ..." : "Проанализировать доклад"}
+          {loading ? "Идет анализ..." : "Проанализировать доклад"}
           </button>
           {error && <p className="error">{error}</p>}
         </form>
 
-        {loading && <div className="card loader">Анализируем документ, подождите...</div>}
+        {loading && <AnalysisProgress message={progress.message} percent={progress.percent} elapsed={elapsed} />}
 
         {result && (
           <section className="results">
