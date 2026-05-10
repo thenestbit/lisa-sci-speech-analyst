@@ -22,6 +22,7 @@ class Settings:
         "yes",
     }
     request_timeout_seconds: int = int(os.getenv("REQUEST_TIMEOUT_SECONDS", "60"))
+    max_tokens: int = int(os.getenv("MAX_TOKENS", "6000"))
     max_chars_per_chunk: int = int(os.getenv("MAX_CHARS_PER_CHUNK", "12000"))
     frontend_origin: str = os.getenv("FRONTEND_ORIGIN", "http://localhost:5173")
 

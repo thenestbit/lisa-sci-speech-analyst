@@ -82,6 +82,7 @@ class GigaChatClient:
             body: dict[str, Any] = {
                 "model": settings.gigachat_model,
                 "temperature": temperature,
+                "max_tokens": settings.max_tokens,
                 "messages": [
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_prompt},

@@ -34,7 +34,7 @@ class AnalysisResult(BaseModel):
     weaknesses: list[str]
     tasks_for_speaker: list[TaskForSpeaker]
     questions_to_prepare: list[str]
-    markdown_report: str
+    markdown_report: str = ""
 
 
 class HealthResponse(BaseModel):
